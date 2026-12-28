@@ -61,8 +61,9 @@ export async function fetchNearbyRestaurants(
   lng: number,
   radius: number
 ): Promise<{ serverTime: string; restaurants: NearbyRestaurant[] }> {
-  const res = await fetch(`${API_BASE}/api/restaurants/nearby?
-  lat=${lat}&lng=${lng}&radius=${radius}`);
+  const res = await fetch(
+    `${API_BASE}/api/restaurants/nearby?lat=${lat}&lng=${lng}&radius=${radius}`
+  );
   if (!res.ok) throw new Error('查詢附近店家失敗');
   return res.json();
 }
