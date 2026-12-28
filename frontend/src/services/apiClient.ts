@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 import type { CookingPreferences, Recipe } from '../types/recipe';
 
 export async function recognizeIngredients(
